@@ -154,6 +154,66 @@
           padding: 10px 13px;
         }
       }
+
+      /* Real certificate previews and enlarged modal. */
+      .certificatePreview {
+        width: 100%; min-height: 0; aspect-ratio: 1.42 / 1; padding: 12px;
+        border: 0; cursor: zoom-in; background: #f4f2eb;
+      }
+      .certificatePreview::before, .certificatePreview::after { display: none; }
+      .certificatePreview img {
+        display: block; width: 100%; height: 100%; max-height: 250px;
+        object-fit: contain; position: relative; z-index: 1;
+        transition: transform .35s var(--ease);
+      }
+      .certificatePreview:hover img { transform: scale(1.025); }
+      .certificateOpenHint {
+        position: absolute; z-index: 2; right: 12px; bottom: 12px;
+        padding: 7px 10px; background: rgba(32,32,31,.88); color: #fff;
+        font-size: .62rem; opacity: 0; transform: translateY(4px);
+        transition: opacity .25s ease, transform .25s ease;
+      }
+      .certificatePreview:hover .certificateOpenHint,
+      .certificatePreview:focus-visible .certificateOpenHint { opacity: 1; transform: translateY(0); }
+      .certificatePreview:focus-visible, .certificateModalClose:focus-visible {
+        outline: 2px solid #b8ff63; outline-offset: 4px;
+      }
+      .certificateModal[hidden] { display: none !important; }
+      .certificateModal {
+        position: fixed; inset: 0; z-index: 10000; display: grid; place-items: center;
+        padding: clamp(12px, 3vw, 36px); background: rgba(0,0,0,.82); backdrop-filter: blur(8px);
+      }
+      .certificateModalPanel {
+        width: min(100%, 1120px); max-height: 100%; overflow: auto;
+        padding: clamp(12px, 2vw, 22px); background: #20201f;
+        border: 1px solid rgba(255,255,255,.16); box-shadow: 0 24px 90px rgba(0,0,0,.38);
+      }
+      .certificateModalHeader {
+        display: flex; align-items: center; justify-content: space-between;
+        gap: 16px; margin-bottom: 14px; color: #f4f2eb;
+      }
+      .certificateModalHeader h2 { margin: 0; font-size: .9rem; font-weight: 600; }
+      .certificateModalClose {
+        width: 38px; height: 38px; flex: 0 0 38px; border: 1px solid rgba(255,255,255,.25);
+        border-radius: 50%; background: transparent; color: #f4f2eb;
+        font-size: 1.5rem; line-height: 1; cursor: pointer;
+      }
+      .certificateModalClose:hover { background: #b8ff63; color: #20201f; }
+      .certificateModalImage {
+        display: block; width: 100%; max-height: calc(100vh - 150px);
+        object-fit: contain; background: #f4f2eb;
+      }
+      body.certificate-modal-open { overflow: hidden; }
+      @media (max-width: 600px) {
+        .certificatePreview { aspect-ratio: 1.35 / 1; }
+        .certificateModal { padding: 10px; }
+        .certificateModalPanel { padding: 10px; }
+        .certificateModalImage { max-height: calc(100vh - 115px); }
+        .certificateOpenHint { opacity: 1; transform: none; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .certificatePreview img, .certificateOpenHint, .certificateModalClose { transition: none; }
+      }
     </style>
   </head>
 
@@ -651,6 +711,34 @@
                 <span class="projectNumber">05</span>
               </div>
             </article>
+
+            <article class="work tilt" data-reveal="left">
+              <div class="workInfo"><div>
+                <span class="num">06 / FULL-STACK</span><h3>Sweet Spot</h3>
+                <p>A bakery management platform with a customer-facing website and an admin dashboard for managing products, promotions, announcements, reviews, polls, and customer feedback.</p>
+              </div><div class="tags"><span class="tag">PHP</span><span class="tag">MySQL</span><span class="tag">PDO</span><span class="tag">JavaScript</span></div></div>
+              <div class="workVisual"><img src="./assets/sweetspot.png" alt="Preview of the Sweet Spot bakery management platform" loading="lazy" />
+                <a class="projectLink pill" href="https://sweetspot.web1337.net/" target="_blank" rel="noreferrer">Live Demo ↗</a><span class="projectNumber">06</span>
+              </div>
+            </article>
+            <article class="work tilt" data-reveal="left">
+              <div class="workInfo"><div>
+                <span class="num">07 / WEB</span><h3>Cakeboom</h3>
+                <p>A bakery website designed to present cake products and brand information through a clean layout, responsive sections, and a polished product-focused experience.</p>
+              </div><div class="tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">Responsive Design</span></div></div>
+              <div class="workVisual"><img src="./assets/cakeboom.png" alt="Preview of the Cakeboom bakery website" loading="lazy" />
+                <a class="projectLink pill" href="https://cakeboom.vercel.app/" target="_blank" rel="noreferrer">Live Demo ↗</a><span class="projectNumber">07</span>
+              </div>
+            </article>
+            <article class="work tilt" data-reveal="left">
+              <div class="workInfo"><div>
+                <span class="num">08 / WEB</span><h3>FORREST Workspace</h3>
+                <p>A website concept for a coworking and study hub, presenting workspace options, facilities, and services for students, remote workers, and digital nomads.</p>
+              </div><div class="tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span></div></div>
+              <div class="workVisual"><img src="./assets/forrest.png" alt="Preview of the FORREST Workspace study hub website" loading="lazy" />
+                <a class="projectLink pill" href="https://forrest-peach.vercel.app/" target="_blank" rel="noreferrer">Live Demo ↗</a><span class="projectNumber">08</span>
+              </div>
+            </article>
           </div>
         </section>
 
@@ -668,54 +756,56 @@
 
           <div class="certificateGrid" data-stagger>
             <article class="certificateCard">
-              <div class="certificatePreview">
-                <span class="certificateType">CERTIFICATE OF COMPLETION</span>
-                <span class="certificatePreviewTitle">HTML</span>
-                <span class="certificatePreviewRule"></span>
-                <span class="certificatePreviewName">Earl Macias</span>
-                <span class="certificatePreviewCorner">01</span>
-              </div>
+              <button class="certificatePreview" type="button" data-certificate-image="./assets/html-certification.png" data-certificate-title="HTML Essentials" aria-label="View HTML Essentials certificate">
+                <img src="./assets/html-certification.png" alt="HTML Essentials certificate" loading="lazy" />
+                <span class="certificateOpenHint">Click to enlarge ↗</span>
+              </button>
               <div class="certificateInfo">
                 <div class="certificateMeta"><span>WEB DEVELOPMENT</span><span>01 / 03</span></div>
                 <h3>HTML Essentials</h3>
                 <p>Learning the foundations of HTML and how to structure web pages.</p>
-                <a class="certificateLink" href="https://raw.githubusercontent.com/earlmacias2022-tech/EarlMac-Web-Portfolio-HTML-CSS/main/assets/HTMLEssentialCertificate.pdf" target="_blank" rel="noreferrer">View certificate <span>↗</span></a>
+                <span class="certificateLink">Select the preview to view <span>↗</span></span>
               </div>
             </article>
 
             <article class="certificateCard">
-              <div class="certificatePreview">
-                <span class="certificateType">CERTIFICATE OF COMPLETION</span>
-                <span class="certificatePreviewTitle">CSS</span>
-                <span class="certificatePreviewRule"></span>
-                <span class="certificatePreviewName">Earl Macias</span>
-                <span class="certificatePreviewCorner">02</span>
-              </div>
+              <button class="certificatePreview" type="button" data-certificate-image="./assets/css-certification.png" data-certificate-title="CSS Essentials" aria-label="View CSS Essentials certificate">
+                <img src="./assets/css-certification.png" alt="CSS Essentials certificate" loading="lazy" />
+                <span class="certificateOpenHint">Click to enlarge ↗</span>
+              </button>
               <div class="certificateInfo">
                 <div class="certificateMeta"><span>WEB DEVELOPMENT</span><span>02 / 03</span></div>
                 <h3>CSS Essentials</h3>
                 <p>Building a foundation in styling, layouts, and visual presentation with CSS.</p>
-                <a class="certificateLink" href="https://raw.githubusercontent.com/earlmacias2022-tech/EarlMac-Web-Portfolio-HTML-CSS/main/assets/CSSEssentialsCertificate.pdf" target="_blank" rel="noreferrer">View certificate <span>↗</span></a>
+                <span class="certificateLink">Select the preview to view <span>↗</span></span>
               </div>
             </article>
 
             <article class="certificateCard">
-              <div class="certificatePreview">
-                <span class="certificateType">CERTIFICATE OF COMPLETION</span>
-                <span class="certificatePreviewTitle">PROMPT</span>
-                <span class="certificatePreviewRule"></span>
-                <span class="certificatePreviewName">Earl Macias</span>
-                <span class="certificatePreviewCorner">03</span>
-              </div>
+              <button class="certificatePreview" type="button" data-certificate-image="./assets/promt-engginer-certification.png" data-certificate-title="Prompt Like an Engineer" aria-label="View Prompt Like an Engineer certificate">
+                <img src="./assets/promt-engginer-certification.png" alt="Prompt Like an Engineer certificate" loading="lazy" />
+                <span class="certificateOpenHint">Click to enlarge ↗</span>
+              </button>
               <div class="certificateInfo">
                 <div class="certificateMeta"><span>AI &amp; PRODUCTIVITY</span><span>03 / 03</span></div>
                 <h3>Prompt Like an Engineer</h3>
                 <p>Exploring structured prompting and ways to communicate clearly with AI tools.</p>
-                <a class="certificateLink" href="https://raw.githubusercontent.com/earlmacias2022-tech/EarlMac-Web-Portfolio-HTML-CSS/main/assets/PromptLikeanEngineerCertificatei.pdf" target="_blank" rel="noreferrer">View certificate <span>↗</span></a>
+                <span class="certificateLink">Select the preview to view <span>↗</span></span>
               </div>
             </article>
           </div>
         </section>
+
+
+        <div class="certificateModal" id="certificateModal" hidden>
+          <div class="certificateModalPanel" role="dialog" aria-modal="true" aria-labelledby="certificateModalTitle">
+            <div class="certificateModalHeader">
+              <h2 id="certificateModalTitle">Certificate</h2>
+              <button class="certificateModalClose" id="certificateModalClose" type="button" aria-label="Close certificate preview">×</button>
+            </div>
+            <img class="certificateModalImage" id="certificateModalImage" src="" alt="" />
+          </div>
+        </div>
 
         <!-- CONTACT -->
         <section class="contact" id="contact">
@@ -900,6 +990,41 @@
             });
           });
         }
+
+
+        // Certificate preview modal.
+        var certificateModal = document.getElementById("certificateModal");
+        var certificateModalImage = document.getElementById("certificateModalImage");
+        var certificateModalTitle = document.getElementById("certificateModalTitle");
+        var certificateModalClose = document.getElementById("certificateModalClose");
+        var lastCertificateTrigger = null;
+
+        function closeCertificateModal() {
+          if (!certificateModal || certificateModal.hidden) return;
+          certificateModal.hidden = true;
+          document.body.classList.remove("certificate-modal-open");
+          if (lastCertificateTrigger) lastCertificateTrigger.focus();
+        }
+
+        document.querySelectorAll("[data-certificate-image]").forEach(function (trigger) {
+          trigger.addEventListener("click", function () {
+            lastCertificateTrigger = trigger;
+            certificateModalImage.src = trigger.getAttribute("data-certificate-image");
+            certificateModalImage.alt = trigger.querySelector("img").alt;
+            certificateModalTitle.textContent = trigger.getAttribute("data-certificate-title");
+            certificateModal.hidden = false;
+            document.body.classList.add("certificate-modal-open");
+            certificateModalClose.focus();
+          });
+        });
+
+        if (certificateModalClose) certificateModalClose.addEventListener("click", closeCertificateModal);
+        if (certificateModal) certificateModal.addEventListener("click", function (event) {
+          if (event.target === certificateModal) closeCertificateModal();
+        });
+        document.addEventListener("keydown", function (event) {
+          if (event.key === "Escape") closeCertificateModal();
+        });
 
         // Scroll progress + hero movement
         var progress = document.getElementById("progress");
